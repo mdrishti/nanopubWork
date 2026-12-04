@@ -56,7 +56,7 @@ WRAPPER = """@prefix this: <http://purl.org/nanopub/temp/{slug}/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix orcid: <https://orcid.org/> .
-@prefix mvikg: <http://example.org/mvikg/> .
+@prefix mvikg: <https://w3id.org/mvikg/> .
 @prefix biolink: <https://w3id.org/biolink/vocab/> .
 @prefix sosa: <http://www.w3.org/ns/sosa/> .
 @prefix dcmitype: <http://purl.org/dc/dcmitype/> .
