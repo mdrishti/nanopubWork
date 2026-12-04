@@ -41,7 +41,7 @@ PREFIXES = {
     "http://www.w3.org/1999/02/22-rdf-syntax-ns#": "rdf",
     "http://www.w3.org/2000/01/rdf-schema#": "rdfs",
     "https://w3id.org/biolink/vocab/": "biolink",
-    "http://example.org/mvikg/": "mvikg",
+    "https://w3id.org/mvikg/": "mvikg",
     "http://purl.org/dc/terms/": "dct",
     "http://qudt.org/schema/qudt/": "qudt",
     "http://qudt.org/vocab/unit/": "unit",
