@@ -1078,25 +1078,6 @@ Rather than modeling this domain from scratch, MVIKG reuses established ontologi
 
 
 
-    <!-- https://w3id.org/mvikg#frequencyUnit -->
-
-
-    <owl:ObjectProperty rdf:about="https://w3id.org/mvikg#frequencyUnit">
-        <rdfs:domain rdf:resource="https://w3id.org/biolink/vocab/SequenceVariant"/>
-        <rdfs:range>
-            <owl:Class>
-                <owl:oneOf rdf:parseType="Collection">
-                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/UO_0000186"/>
-                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/UO_0000187"/>
-                </owl:oneOf>
-            </owl:Class>
-        </rdfs:range>
-        <rdfs:label>frequency unit</rdfs:label>
-        <skos:definition>The unit — percent or unitless — in which a sequence variant&apos;s mvikg:frequencyValue is expressed.</skos:definition>
-    </owl:ObjectProperty>
-
-
-
     <!-- https://w3id.org/mvikg#has_biome_term -->
 
 
@@ -1127,7 +1108,7 @@ Rather than modeling this domain from scratch, MVIKG reuses established ontologi
         <rdfs:label>has developmental stage</rdfs:label>
         <skos:definition>Relates a sample to the developmental stage (e.g. exponential, lag) of the organism it was taken from.</skos:definition>
         <skos:inScheme rdf:resource="https://w3id.org/mvikg/linkml"/>
-        <skos:note>Domain (sosa:Sample) is external — see mvikg-restrictions.ttl. No inverse declared (same resolution as frequencyUnit).</skos:note>
+        <skos:note>Domain (sosa:Sample) is external — see mvikg-restrictions.ttl. No inverse declared.</skos:note>
     </owl:ObjectProperty>
 
 
@@ -1345,20 +1326,6 @@ Rather than modeling this domain from scratch, MVIKG reuses established ontologi
         <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
         <rdfs:label>variant effect</rdfs:label>
         <skos:definition>A free-text description of the functional effect of a sequence variant, as reported in the source.</skos:definition>
-        <skos:inScheme rdf:resource="https://w3id.org/mvikg/linkml"/>
-        <skos:note>Domain (biolink:SequenceVariant) is external — see mvikg-restrictions.ttl.</skos:note>
-    </owl:DatatypeProperty>
-
-
-
-    <!-- https://w3id.org/mvikg#frequencyValue -->
-
-
-    <owl:DatatypeProperty rdf:about="https://w3id.org/mvikg#frequencyValue">
-        <rdfs:domain rdf:resource="https://w3id.org/biolink/vocab/SequenceVariant"/>
-        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
-        <rdfs:label>frequency value</rdfs:label>
-        <skos:definition>The numeric frequency value of a sequence variant or allele within a population; interpreted together with mvikg:frequencyUnit.</skos:definition>
         <skos:inScheme rdf:resource="https://w3id.org/mvikg/linkml"/>
         <skos:note>Domain (biolink:SequenceVariant) is external — see mvikg-restrictions.ttl.</skos:note>
     </owl:DatatypeProperty>
@@ -2803,6 +2770,8 @@ Rather than modeling this domain from scratch, MVIKG reuses established ontologi
 
     <owl:Class rdf:about="http://purl.obolibrary.org/obo/UO_0000186">
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/UO_0000000"/>
+        <rdfs:comment xml:lang="en">A unit which is a standard measure of physical quantity consisting of only a numerical number without any units.</rdfs:comment>
+        <rdfs:label xml:lang="en">dimensionless unit</rdfs:label>
     </owl:Class>
 
 
@@ -2812,6 +2781,9 @@ Rather than modeling this domain from scratch, MVIKG reuses established ontologi
 
     <owl:Class rdf:about="http://purl.obolibrary.org/obo/UO_0000187">
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/UO_0000186"/>
+        <oboInOwl:hasExactSynonym>%</oboInOwl:hasExactSynonym>
+        <rdfs:comment xml:lang="en">A dimensionless ratio unit which denotes numbers as fractions of 100.</rdfs:comment>
+        <rdfs:label xml:lang="en">percent</rdfs:label>
     </owl:Class>
 
 
@@ -3909,20 +3881,6 @@ A Sample is intended to sample some FatureOfInterest, so there is an expectation
 
 
 
-    <!-- http://purl.obolibrary.org/obo/UO_0000186 -->
-
-
-    <owl:NamedIndividual rdf:about="http://purl.obolibrary.org/obo/UO_0000186"/>
-
-
-
-    <!-- http://purl.obolibrary.org/obo/UO_0000187 -->
-
-
-    <owl:NamedIndividual rdf:about="http://purl.obolibrary.org/obo/UO_0000187"/>
-
-
-
     <!-- https://w3id.org/mvikg/linkml -->
 
 
@@ -3946,15 +3904,6 @@ A Sample is intended to sample some FatureOfInterest, so there is an expectation
     <rdf:Description rdf:about="http://purl.obolibrary.org/obo/UO_0000000">
         <rdfs:comment xml:lang="en">A unit of measurement is a standardized quantity of a physical quality.</rdfs:comment>
         <rdfs:label xml:lang="en">unit</rdfs:label>
-    </rdf:Description>
-    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/UO_0000186">
-        <rdfs:comment xml:lang="en">A unit which is a standard measure of physical quantity consisting of only a numerical number without any units.</rdfs:comment>
-        <rdfs:label xml:lang="en">dimensionless unit</rdfs:label>
-    </rdf:Description>
-    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/UO_0000187">
-        <oboInOwl:hasExactSynonym>%</oboInOwl:hasExactSynonym>
-        <rdfs:comment xml:lang="en">A dimensionless ratio unit which denotes numbers as fractions of 100.</rdfs:comment>
-        <rdfs:label xml:lang="en">percent</rdfs:label>
     </rdf:Description>
     <rdf:Description rdf:about="http://www.w3.org/2000/01/rdf-schema#comment">
         <rdfs:comment>A description of the subject resource.</rdfs:comment>
