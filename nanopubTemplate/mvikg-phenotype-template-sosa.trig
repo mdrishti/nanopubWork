@@ -35,7 +35,27 @@ sub:assertion {
 
   biolink:PhenotypicFeature rdfs:label "phenotypic feature" .
 
-  biolink:phenotype_of rdfs:label "phenotype of" .
+  biolink:has_phenotype rdfs:label "has phenotype" .
+
+  biolink:VariantToPhenotypicFeatureAssociation rdfs:label "variant to phenotypic feature association" .
+
+  biolink:category rdfs:label "category" .
+
+  biolink:Attribute rdfs:label "attribute" .
+
+  biolink:has_attribute rdfs:label "has attribute" .
+
+  biolink:has_attribute_type rdfs:label "has attribute type" .
+
+  biolink:has_qualitative_value rdfs:label "has qualitative value" .
+
+  biolink:has_quantitative_value rdfs:label "has quantitative value" .
+
+  biolink:QuantityValue rdfs:label "quantity value" .
+
+  biolink:has_numeric_value rdfs:label "has numeric value" .
+
+  biolink:has_unit rdfs:label "has unit" .
 
   mvikg:comparedTo rdfs:label "compared to" .
 
@@ -55,6 +75,43 @@ sub:assertion {
     rdfs:label "the sample this phenotype was observed in (declared via the sample-context template)";
     nt:possibleValuesFromApi "https://w3id.org/np/l/nanopub-query-1.1/api/RAom4OoQ8U2K6A629YRXKo9-XU-ZJM7-KZs1h11OD6c1w/find-things?type=http://www.w3.org/ns/sosa/Sample" .
 
+  sub:variant a nt:ExternalUriPlaceholder, nt:GuidedChoicePlaceholder;
+    rdfs:label "the specific sequence variant this phenotype is tied to, if known (declared via the gene-variant template)";
+    nt:possibleValuesFromApi "https://w3id.org/np/l/nanopub-query-1.1/api/RAom4OoQ8U2K6A629YRXKo9-XU-ZJM7-KZs1h11OD6c1w/find-things?type=https://w3id.org/biolink/vocab/SequenceVariant" .
+
+  sub:variantPhenotypeAssoc a nt:IntroducedResource, nt:LocalResource;
+    rdfs:label "this variant-to-phenotype association" .
+
+  sub:entityTerm a nt:ExternalUriPlaceholder, nt:GuidedChoicePlaceholder;
+    rdfs:label "grounded entity term (GO/OMP/OBA) this phenotype's attribute concerns";
+    nt:possibleValuesFromApi "https://www.ebi.ac.uk/ols4/api/select?ontology=go&fieldList=iri,label,description&q=",
+      "https://www.ebi.ac.uk/ols4/api/select?ontology=omp&fieldList=iri,label,description&q=",
+      "https://www.ebi.ac.uk/ols4/api/select?ontology=oba&fieldList=iri,label,description&q=" .
+
+  sub:phenotypeAttr a nt:LocalResource;
+    rdfs:label "EQ attribute of this phenotype observation" .
+
+  sub:qualityTerm a nt:ExternalUriPlaceholder, nt:GuidedChoicePlaceholder;
+    rdfs:label "grounded quality term (PATO)";
+    nt:possibleValuesFromApi "https://www.ebi.ac.uk/ols4/api/select?ontology=pato&fieldList=iri,label,description&q=" .
+
+  sub:qty a nt:LocalResource;
+    rdfs:label "magnitude of this phenotype attribute" .
+
+  sub:magnitudeValue a nt:LiteralPlaceholder;
+    nt:hasDatatype xsd:double;
+    rdfs:label "numeric magnitude value" .
+
+  sub:unitTerm a nt:ExternalUriPlaceholder;
+    rdfs:label "QUDT unit IRI for the magnitude" .
+
+  sub:relationPredicate a nt:ExternalUriPlaceholder;
+    rdfs:label "grounded causal relation predicate (RO term)" .
+
+  sub:relationTarget a nt:ExternalUriPlaceholder, nt:GuidedChoicePlaceholder;
+    rdfs:label "the resolvable KG resource this causal relation points to (e.g. an existing sequence variant)";
+    nt:possibleValuesFromApi "https://w3id.org/np/l/nanopub-query-1.1/api/RAom4OoQ8U2K6A629YRXKo9-XU-ZJM7-KZs1h11OD6c1w/find-things?type=https://w3id.org/biolink/vocab/SequenceVariant" .
+
   sub:st01 rdf:object sub:sample;
     rdf:predicate sosa:isResultOf;
     rdf:subject sub:phenotype .
@@ -64,11 +121,23 @@ sub:assertion {
     rdf:subject sub:phenotype .
 
   sub:st03 a nt:GroupedStatement, nt:OptionalStatement;
-    nt:hasStatement sub:st04 .
+    nt:hasStatement sub:st03a, sub:st03b, sub:st03c, sub:st03d .
 
-  sub:st04 rdf:object sub:variant;
-    rdf:predicate biolink:phenotype_of;
-    rdf:subject sub:phenotype .
+  sub:st03a rdf:object sub:variant;
+    rdf:predicate rdf:subject;
+    rdf:subject sub:variantPhenotypeAssoc .
+
+  sub:st03b rdf:object biolink:has_phenotype;
+    rdf:predicate rdf:predicate;
+    rdf:subject sub:variantPhenotypeAssoc .
+
+  sub:st03c rdf:object sub:phenotype;
+    rdf:predicate rdf:object;
+    rdf:subject sub:variantPhenotypeAssoc .
+
+  sub:st03d rdf:object biolink:VariantToPhenotypicFeatureAssociation;
+    rdf:predicate biolink:category;
+    rdf:subject sub:variantPhenotypeAssoc .
 
   sub:st05 rdf:object biolink:PhenotypicFeature;
     rdf:predicate rdf:type;
@@ -88,20 +157,64 @@ sub:assertion {
     rdf:predicate mvikg:comparedTo;
     rdf:subject sub:phenotype .
 
+  sub:st08 a nt:GroupedStatement, nt:OptionalStatement;
+    nt:hasStatement sub:st08a, sub:st08c .
+
+  sub:st08a rdf:object sub:phenotypeAttr;
+    rdf:predicate biolink:has_attribute;
+    rdf:subject sub:variantPhenotypeAssoc .
+
+  sub:st08c rdf:object biolink:Attribute;
+    rdf:predicate rdf:type;
+    rdf:subject sub:phenotypeAttr .
+
+  sub:st08b a nt:OptionalStatement;
+    rdf:object sub:entityTerm;
+    rdf:predicate biolink:has_attribute_type;
+    rdf:subject sub:phenotypeAttr .
+
+  sub:st09 a nt:OptionalStatement;
+    rdf:object sub:qualityTerm;
+    rdf:predicate biolink:has_qualitative_value;
+    rdf:subject sub:phenotypeAttr .
+
+  sub:st10 a nt:GroupedStatement, nt:OptionalStatement;
+    nt:hasStatement sub:st10a, sub:st10b, sub:st10c, sub:st10d .
+
+  sub:st10a rdf:object sub:qty;
+    rdf:predicate biolink:has_quantitative_value;
+    rdf:subject sub:phenotypeAttr .
+
+  sub:st10b rdf:object sub:magnitudeValue;
+    rdf:predicate biolink:has_numeric_value;
+    rdf:subject sub:qty .
+
+  sub:st10c rdf:object sub:unitTerm;
+    rdf:predicate biolink:has_unit;
+    rdf:subject sub:qty .
+
+  sub:st10d rdf:object biolink:QuantityValue;
+    rdf:predicate rdf:type;
+    rdf:subject sub:qty .
+
+  sub:st11 a nt:GroupedStatement, nt:OptionalStatement;
+    nt:hasStatement sub:st11a .
+
+  sub:st11a rdf:object sub:relationTarget;
+    rdf:predicate sub:relationPredicate;
+    rdf:subject sub:phenotype .
+
   sub:templateVersion a nt:AssertionTemplate;
-    dct:description "Declaring a single phenotype observation for an MVIKG sample, optionally tied to a specific sequence variant. Split out of the gene-variant-phenotype template so that many phenotype observations can reference the same variant and/or the same sample (one variant, many phenotypes).";
+    dct:description "Declaring a single phenotype observation for an MVIKG sample, optionally tied to a specific sequence variant. Split out of the gene-variant-phenotype template so that many phenotype observations can reference the same variant and/or the same sample (one variant, many phenotypes). This version replaces the direct biolink:phenotype_of edge with a reified variant-to-phenotype association (Biolink's documented association-reification convention) and adds optional EQ-grounded fields -- entity (GO/OMP/OBA), quality (PATO), magnitude (numeric value + QUDT unit) via Biolink's native Attribute/QuantityValue pattern, and a causal relation asserted only when it has a real RO grounding and a resolvable KG target. Grounding-process metadata (confidence scores, evidence annotations) is deliberately excluded.";
     dct:isVersionOf <https://w3id.org/np/RAR0BDV3XFKzSqviAGWtP_qnWTlYxMbCDQ0YYGbsbfdt4/template>;
     rdfs:label "Declaring an MVIKG phenotype observation";
     gen:governedBy <https://w3id.org/spaces/mvikg>;
     nt:hasNanopubLabelPattern "phenotype: ${phenotypeName}";
-    nt:hasStatement sub:st01, sub:st02, sub:st03, sub:st04, sub:st05, sub:st06, sub:st06b,
-      sub:st07;
+    nt:hasStatement sub:st01, sub:st02, sub:st03, sub:st03a, sub:st03b, sub:st03c, sub:st03d,
+      sub:st05, sub:st06, sub:st06b, sub:st07, sub:st08, sub:st08a, sub:st08b, sub:st08c, sub:st09,
+      sub:st10, sub:st10a, sub:st10b, sub:st10c, sub:st10d, sub:st11, sub:st11a;
     nt:hasTag "Biology";
     nt:hasTargetNanopubType biolink:PhenotypicFeature, <https://w3id.org/spaces/mvikg/Record> .
-
-  sub:variant a nt:ExternalUriPlaceholder, nt:GuidedChoicePlaceholder;
-    rdfs:label "the specific sequence variant this phenotype is tied to, if known (declared via the gene-variant template)";
-    nt:possibleValuesFromApi "https://w3id.org/np/l/nanopub-query-1.1/api/RAom4OoQ8U2K6A629YRXKo9-XU-ZJM7-KZs1h11OD6c1w/find-things?type=https://w3id.org/biolink/vocab/SequenceVariant" .
 }
 
 sub:provenance {
@@ -109,14 +222,14 @@ sub:provenance {
 }
 
 sub:pubinfo {
-  this: dct:created "2026-12-06T13:02:46Z"^^xsd:dateTime;
+  this: dct:created "2026-12-17T18:24:55Z"^^xsd:dateTime;
     dct:creator orcid:0009-0005-5515-1230;
     dct:license <https://creativecommons.org/licenses/by/4.0/>;
     npx:embeds sub:templateVersion;
     npx:introduces <https://w3id.org/np/RAR0BDV3XFKzSqviAGWtP_qnWTlYxMbCDQ0YYGbsbfdt4/template>;
-    npx:supersedes <https://w3id.org/np/RAYSy_yOaw1ettK3FDT7zou_VW95RG1G0iANt0YKJed-s>;
+    npx:supersedes <https://w3id.org/np/RAXlrZINEeLu5QFikaKCjE54KA1FLz3ik9j6sUxcEBuP4>;
     rdfs:label "Declaring an MVIKG phenotype observation";
-    skos:changeNote "Two cleanup changes, no change to statements or placeholders: removes nt:UnlistedTemplate (this template is current and intended for use, not deprecated or experimental — the tag had no reason to be there) and adds npx:supersedes to the immediately preceding version, which was also signed with this key but had been published via the space-governed route alone, without recording the direct lineage.";
+    skos:changeNote "Replaced the direct biolink:phenotype_of edge (st03/st04) with a reified variantPhenotypeAssoc node (rdf:subject/predicate/object + biolink:category VariantToPhenotypicFeatureAssociation), per Biolink's own association-reification convention, since RDF has no properties-on-edges. Added optional EQ-grounded fields sourced from kg_stats/phenotype_harmonization/eq_batches/*.grounded.tsv: entity (GO/OMP/OBA) and quality (PATO) via biolink:Attribute (has_attribute_type / has_qualitative_value), magnitude via biolink:QuantityValue (has_numeric_value + has_unit), and a causal relation asserted directly on sub:phenotype only when the predicate has a real RO grounding and the target is an existing, resolvable KG resource. Entity and quality are independently optional, not a single all-or-nothing group: across the real grounded-TSV batches, quality is grounded in 856/988 rows but entity only in 555/988, so coupling them would have silently dropped structured quality data for the ~38% of rows with no grounded entity. No confidence scores or evidence annotations are carried -- those stay out of the nanopub per an earlier decision. mvikg:comparedTo and rdfs:comment are unchanged. Kept deliberately as forward-looking infrastructure: checked all 47 rows in the reviewed grounded-TSV batches that have a relation_predicate_grounded (a real RO term) against the live nanopub network for an existing resource matching their relation_target -- zero resolved, for every row (most targets are bare gene/protein symbols with no KG node yet; the rest are descriptive phrases with no single resolvable entity at all). So on this dataset the causal-relation group never fires today; it starts producing triples only once relation_target extraction isolates an actual identifier AND that identifier already has a KG node from elsewhere (e.g. the gene-variant template) -- a target-resolution and KG-completeness dependency, not something this template controls.";
     nt:wasCreatedFromProvenanceTemplate <https://w3id.org/np/RA7lSq6MuK_TIC6JMSHvLtee3lpLoZDOqLJCLXevnrPoU>;
     nt:wasCreatedFromPubinfoTemplate <https://w3id.org/np/RA-N4_kFxcruvBTlo1yJv29E4SLOXsx5KO_th69PprMrA>,
       <https://w3id.org/np/RACJ58Gvyn91LqCKIO9zu1eijDQIeEff28iyDrJgjSJF8>, <https://w3id.org/np/RAKc76yHLDbloE6ObluzYQsfX37v6qrZXbYeIKpe8-YUo>,
