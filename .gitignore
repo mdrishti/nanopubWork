@@ -52,5 +52,4 @@ CLAUDE.md
 NANOPUB_INGESTION_PLAN.md
 Pipfile.lock
 config.txt
-data/
 kg-log.txt
