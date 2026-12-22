@@ -1,3 +1,15 @@
 sample*
 variant*
 phenotype*
+
+CLAUDE.md
+README.md
+data/kg_links_mvikg.csv
+data/query_kg_links_mvikg.sparql
+data/query_retractions_mvikg.sparql
+data/retractions_mvikg.csv
+dateAndSignNanopub.sh
+key-introduction.trig
+publication-record.json
+scripts/check_latest_templates.sh
+tmp/

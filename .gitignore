@@ -48,3 +48,9 @@ nanopub-1.95.1-jar-with-dependencies.jar
 */*signed.trig
 */*/*signed.trig
 images
+CLAUDE.md
+NANOPUB_INGESTION_PLAN.md
+Pipfile.lock
+config.txt
+data/
+kg-log.txt
