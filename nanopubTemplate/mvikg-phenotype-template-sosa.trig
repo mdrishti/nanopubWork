@@ -192,7 +192,7 @@ sub:assertion {
     rdf:subject sub:phenotype .
   
   sub:templateVersion a nt:AssertionTemplate;
-    dct:description "Declaring a single phenotype observation for an MVIKG sample, optionally tied to a specific sequence variant. Split out of the gene-variant-phenotype template so that many phenotype observations can reference the same variant and/or the same sample (one variant, many phenotypes). This version replaces the direct biolink:phenotype_of edge with a reified variant-to-phenotype association (Biolink's documented association-reification convention) and adds optional EQ-grounded fields -- entity (GO/OMP/OBA), quality (PATO), magnitude (numeric value + QUDT unit) via Biolink's native Attribute/QuantityValue pattern, and a causal relation asserted only when it has a real RO grounding and a resolvable KG target. Grounding-process metadata (confidence scores, evidence annotations) is deliberately excluded.";
+    dct:description "Declaring a single phenotype observation for an MVIKG sample, optionally tied to a specific sequence variant. Split out of the gene-variant-phenotype template so that many phenotype observations can reference the same variant and/or the same sample (one variant, many phenotypes). This version replaces the direct biolink:phenotype_of edge with a reified variant-to-phenotype association (Biolink's documented association-reification convention) and adds optional EQ-grounded fields -- entity (GO/OMP/OBA), quality (PATO), magnitude (numeric value + Unit Ontology (UO) unit) via Biolink's native Attribute/QuantityValue pattern, and a causal relation asserted only when it has a real RO grounding and a resolvable KG target. Grounding-process metadata (confidence scores, evidence annotations) is deliberately excluded.";
     dct:isVersionOf <https://w3id.org/np/RAR0BDV3XFKzSqviAGWtP_qnWTlYxMbCDQ0YYGbsbfdt4/template>;
     rdfs:label "Declaring an MVIKG phenotype observation";
     gen:governedBy <https://w3id.org/spaces/mvikg>;
@@ -203,8 +203,9 @@ sub:assertion {
     nt:hasTag "Biology";
     nt:hasTargetNanopubType biolink:PhenotypicFeature, <https://w3id.org/spaces/mvikg/Record> .
   
-  sub:unitTerm a nt:ExternalUriPlaceholder;
-    rdfs:label "QUDT unit IRI for the magnitude" .
+  sub:unitTerm a nt:ExternalUriPlaceholder, nt:GuidedChoicePlaceholder;
+    rdfs:label "unit of measurement for the magnitude (Unit Ontology)";
+    nt:possibleValuesFromApi "https://www.ebi.ac.uk/ols4/api/select?ontology=uo&fieldList=iri,label,description&q=" .
   
   sub:variant a nt:ExternalUriPlaceholder, nt:GuidedChoicePlaceholder;
     rdfs:label "the specific sequence variant this phenotype is tied to, if known (declared via the gene-variant template)";
@@ -219,15 +220,14 @@ sub:provenance {
 }
 
 sub:pubinfo {
-  this: dct:created "2026-12-22T18:26:48.606+05:30"^^xsd:dateTime;
+  this: dct:created "2026-12-24T16:33:03.377+05:30"^^xsd:dateTime;
     dct:creator orcid:0009-0005-5515-1230;
     dct:license <https://creativecommons.org/licenses/by/4.0/>;
     npx:embeds sub:templateVersion;
     npx:introduces <https://w3id.org/np/RAR0BDV3XFKzSqviAGWtP_qnWTlYxMbCDQ0YYGbsbfdt4/template>;
-    npx:supersedes <https://w3id.org/np/RABBThZhY065B4jVnAgeARZPZRm_dTT5Dx5iU1gMDTXCM>,
-      <https://w3id.org/np/RADFOgSBGPnbjCU2I7efPr-5ddMcicz5aExCVzhv1GDCQ>;
+    npx:supersedes <https://w3id.org/np/RA7qCFny7kZqGeSE_cXRU8v7SGf7zsTapcwyhySKmULrw>;
     rdfs:label "Declaring an MVIKG phenotype observation";
-    skos:changeNote "Two changes: (a) the attribute-node triples (sub:phenotypeAttr's creation via biolink:has_attribute, and its rdf:type biolink:Attribute) are now part of the variantPhenotypeAssoc group instead of their own separate optional group, so the attribute node can no longer be asserted disconnected from the association. (b) corrected npx:supersedes: the live chain had forked (RADFOgSB... and RABBThZhY065... both supersede RAXlrZIN... independently), so this version supersedes both to close the fork.";
+    skos:changeNote "biolink:has_unit's declared range is the Unit Ontology (UO), instead of QUDT.";
     nt:wasCreatedFromProvenanceTemplate <https://w3id.org/np/RA7lSq6MuK_TIC6JMSHvLtee3lpLoZDOqLJCLXevnrPoU>;
     nt:wasCreatedFromPubinfoTemplate <https://w3id.org/np/RA-N4_kFxcruvBTlo1yJv29E4SLOXsx5KO_th69PprMrA>,
       <https://w3id.org/np/RACJ58Gvyn91LqCKIO9zu1eijDQIeEff28iyDrJgjSJF8>, <https://w3id.org/np/RAKc76yHLDbloE6ObluzYQsfX37v6qrZXbYeIKpe8-YUo>,
