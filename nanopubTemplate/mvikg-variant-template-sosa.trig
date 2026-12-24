@@ -40,8 +40,6 @@ sub:assertion {
   
   biolink:end_coordinate rdfs:label "end coordinate" .
   
-  biolink:has_phenotype rdfs:label "has phenotype" .
-  
   biolink:has_sequence_variant rdfs:label "has sequence variant" .
   
   biolink:start_coordinate rdfs:label "start coordinate" .
@@ -88,10 +86,6 @@ sub:assertion {
   
   sub:length a nt:LiteralPlaceholder;
     rdfs:label "variant length (free text — not all source rows give a clean integer)" .
-  
-  sub:phenotype a nt:ExternalUriPlaceholder, nt:GuidedChoicePlaceholder;
-    rdfs:label "a phenotype observation this variant is associated with, if known (declared via the phenotype-observation template)";
-    nt:possibleValuesFromApi "https://w3id.org/np/l/nanopub-query-1.1/api/RAom4OoQ8U2K6A629YRXKo9-XU-ZJM7-KZs1h11OD6c1w/find-things?type=https://w3id.org/biolink/vocab/PhenotypicFeature" .
   
   sub:ref a nt:LiteralPlaceholder;
     rdfs:label "reference allele" .
@@ -176,11 +170,6 @@ sub:assertion {
   sub:st20 a nt:GroupedStatement, nt:OptionalStatement;
     nt:hasStatement sub:st23, sub:st24 .
   
-  sub:st21 a nt:OptionalStatement, nt:RepeatableStatement;
-    rdf:object sub:phenotype;
-    rdf:predicate biolink:has_phenotype;
-    rdf:subject sub:variant .
-  
   sub:st23 rdf:object sub:freqValue;
     rdf:predicate mvikg:frequencyValue;
     rdf:subject sub:variant .
@@ -201,7 +190,7 @@ sub:assertion {
     nt:hasNanopubLabelPattern "${variantId}";
     nt:hasStatement sub:st01, sub:st02, sub:st08, sub:st09, sub:st10, sub:st11, sub:st11b,
       sub:st12, sub:st13, sub:st14, sub:st15, sub:st16, sub:st17, sub:st18, sub:st19, sub:st20,
-      sub:st21, sub:st23, sub:st24;
+      sub:st23, sub:st24;
     nt:hasTag "Biology";
     nt:hasTargetNanopubType biolink:SequenceVariant, <https://w3id.org/spaces/mvikg/Record> .
   
@@ -220,14 +209,14 @@ sub:provenance {
 }
 
 sub:pubinfo {
-  this: dct:created "2026-12-06T19:00:19.917+05:30"^^xsd:dateTime;
+  this: dct:created "2026-12-22T22:32:51.416+05:30"^^xsd:dateTime;
     dct:creator orcid:0009-0005-5515-1230;
     dct:license <https://creativecommons.org/licenses/by/4.0/>;
     npx:embeds sub:templateVersion;
     npx:introduces <https://w3id.org/np/RATaU30_DTYcbG3bqZQb4fLRktnxKyjASwI5fFFIumAeo/template>;
-    npx:supersedes <https://w3id.org/np/RAIBe08WFf6xbjZqMyFPj_XOywxipds4qkFL-7pZUijaU>;
+    npx:supersedes <https://w3id.org/np/RAVLzoiKWoIKfT_obxLtq2udP7zrqUBpmJiZpy9GdfAbw>;
     rdfs:label "Declaring an MVIKG observation";
-    skos:changeNote "Two cleanup changes, no change to statements or placeholders: removes nt:UnlistedTemplate (this template is current and intended for use, not deprecated or experimental — the tag had no reason to be there) and adds npx:supersedes to the immediately preceding version, which was also signed with this key but had been published via the space-governed route alone, without recording the direct lineage.";
+    skos:changeNote "removed (sub:variant biolink:has_phenotype sub:phenotype) - this edge requires existence phenotype nanopub which is not prudent. Also removed the now-unused sub:phenotype placeholder and the biolink:has_phenotype label triple, which existed only to support the concerned edge.";
     nt:wasCreatedFromProvenanceTemplate <https://w3id.org/np/RA7lSq6MuK_TIC6JMSHvLtee3lpLoZDOqLJCLXevnrPoU>;
     nt:wasCreatedFromPubinfoTemplate <https://w3id.org/np/RA-N4_kFxcruvBTlo1yJv29E4SLOXsx5KO_th69PprMrA>,
       <https://w3id.org/np/RACJ58Gvyn91LqCKIO9zu1eijDQIeEff28iyDrJgjSJF8>, <https://w3id.org/np/RAKc76yHLDbloE6ObluzYQsfX37v6qrZXbYeIKpe8-YUo>,
