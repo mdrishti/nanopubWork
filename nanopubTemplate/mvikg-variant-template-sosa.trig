@@ -8,7 +8,6 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix mvikg: <https://w3id.org/mvikg/> .
 @prefix gen: <https://w3id.org/kpxl/gen/terms/> .
-@prefix unit: <http://qudt.org/vocab/unit/> .
 @prefix dct: <http://purl.org/dc/terms/> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix npx: <http://purl.org/nanopub/x/> .
@@ -34,13 +33,25 @@ sub:assertion {
   
   sosa:isFeatureOfInterestOf rdfs:label "is feature of interest of" .
   
+  biolink:Attribute rdfs:label "attribute" .
+  
   biolink:Gene rdfs:label "gene" .
+  
+  biolink:QuantityValue rdfs:label "quantity value" .
   
   biolink:SequenceVariant rdfs:label "sequence variant" .
   
   biolink:end_coordinate rdfs:label "end coordinate" .
   
+  biolink:has_attribute rdfs:label "has attribute" .
+  
+  biolink:has_numeric_value rdfs:label "has numeric value" .
+  
+  biolink:has_quantitative_value rdfs:label "has quantitative value" .
+  
   biolink:has_sequence_variant rdfs:label "has sequence variant" .
+  
+  biolink:has_unit rdfs:label "has unit" .
   
   biolink:start_coordinate rdfs:label "start coordinate" .
   
@@ -49,10 +60,6 @@ sub:assertion {
   mvikg:effect rdfs:label "variant effect" .
   
   mvikg:evidenceText rdfs:label "evidence text" .
-  
-  mvikg:frequencyUnit rdfs:label "frequency unit" .
-  
-  mvikg:frequencyValue rdfs:label "frequency value" .
   
   mvikg:length rdfs:label "variant length" .
   
@@ -71,9 +78,15 @@ sub:assertion {
   sub:evidenceText a nt:LiteralPlaceholder;
     rdfs:label "evidence text (quote/description from the source)" .
   
+  sub:freqAttr a nt:LocalResource;
+    rdfs:label "frequency attribute" .
+  
+  sub:freqQty a nt:LocalResource;
+    rdfs:label "magnitude of this variant's allele frequency" .
+  
   sub:freqUnit a nt:ExternalUriPlaceholder, nt:GuidedChoicePlaceholder;
-    rdfs:label "frequency unit";
-    nt:possibleValue unit:PERCENT, unit:UNITLESS .
+    rdfs:label "unit for the allele frequency (Unit Ontology)";
+    nt:possibleValuesFromApi "https://www.ebi.ac.uk/ols4/api/select?ontology=uo&fieldList=iri,label,description&q=" .
   
   sub:freqValue a nt:LiteralPlaceholder;
     rdfs:label "frequency value";
@@ -168,15 +181,31 @@ sub:assertion {
     rdf:subject sub:variant .
   
   sub:st20 a nt:GroupedStatement, nt:OptionalStatement;
-    nt:hasStatement sub:st23, sub:st24 .
+    nt:hasStatement sub:st20a, sub:st20b, sub:st20c, sub:st20d, sub:st20e, sub:st20f .
   
-  sub:st23 rdf:object sub:freqValue;
-    rdf:predicate mvikg:frequencyValue;
+  sub:st20a rdf:object sub:freqAttr;
+    rdf:predicate biolink:has_attribute;
     rdf:subject sub:variant .
   
-  sub:st24 rdf:object sub:freqUnit;
-    rdf:predicate mvikg:frequencyUnit;
-    rdf:subject sub:variant .
+  sub:st20b rdf:object biolink:Attribute;
+    rdf:predicate rdf:type;
+    rdf:subject sub:freqAttr .
+  
+  sub:st20c rdf:object sub:freqQty;
+    rdf:predicate biolink:has_quantitative_value;
+    rdf:subject sub:freqAttr .
+  
+  sub:st20d rdf:object biolink:QuantityValue;
+    rdf:predicate rdf:type;
+    rdf:subject sub:freqQty .
+  
+  sub:st20e rdf:object sub:freqValue;
+    rdf:predicate biolink:has_numeric_value;
+    rdf:subject sub:freqQty .
+  
+  sub:st20f rdf:object sub:freqUnit;
+    rdf:predicate biolink:has_unit;
+    rdf:subject sub:freqQty .
   
   sub:startCoordinate a nt:LiteralPlaceholder;
     rdfs:label "start coordinate (variant position)";
@@ -190,7 +219,7 @@ sub:assertion {
     nt:hasNanopubLabelPattern "${variantId}";
     nt:hasStatement sub:st01, sub:st02, sub:st08, sub:st09, sub:st10, sub:st11, sub:st11b,
       sub:st12, sub:st13, sub:st14, sub:st15, sub:st16, sub:st17, sub:st18, sub:st19, sub:st20,
-      sub:st23, sub:st24;
+      sub:st20a, sub:st20b, sub:st20c, sub:st20d, sub:st20e, sub:st20f;
     nt:hasTag "Biology";
     nt:hasTargetNanopubType biolink:SequenceVariant, <https://w3id.org/spaces/mvikg/Record> .
   
@@ -209,14 +238,14 @@ sub:provenance {
 }
 
 sub:pubinfo {
-  this: dct:created "2026-12-22T22:32:51.416+05:30"^^xsd:dateTime;
+  this: dct:created "2026-12-24T17:23:04.972+05:30"^^xsd:dateTime;
     dct:creator orcid:0009-0005-5515-1230;
     dct:license <https://creativecommons.org/licenses/by/4.0/>;
     npx:embeds sub:templateVersion;
     npx:introduces <https://w3id.org/np/RATaU30_DTYcbG3bqZQb4fLRktnxKyjASwI5fFFIumAeo/template>;
-    npx:supersedes <https://w3id.org/np/RAVLzoiKWoIKfT_obxLtq2udP7zrqUBpmJiZpy9GdfAbw>;
+    npx:supersedes <https://w3id.org/np/RAxI75OPybrRzrmamaqsJOi2nrYKxlQ-xapGCvT2ukKAI>;
     rdfs:label "Declaring an MVIKG observation";
-    skos:changeNote "removed (sub:variant biolink:has_phenotype sub:phenotype) - this edge requires existence phenotype nanopub which is not prudent. Also removed the now-unused sub:phenotype placeholder and the biolink:has_phenotype label triple, which existed only to support the concerned edge.";
+    skos:changeNote "migrated the frequency field from QUDT units (unit:PERCENT/unit:UNITLESS) to the Unit Ontology, matching the phenotype template's magnitude pattern: frequency is now biolink:has_attribute -> Attribute -> biolink:has_quantitative_value -> QuantityValue -> has_numeric_value/has_unit, with the unit chosen from a UO lookup instead of a fixed QUDT list.";
     nt:wasCreatedFromProvenanceTemplate <https://w3id.org/np/RA7lSq6MuK_TIC6JMSHvLtee3lpLoZDOqLJCLXevnrPoU>;
     nt:wasCreatedFromPubinfoTemplate <https://w3id.org/np/RA-N4_kFxcruvBTlo1yJv29E4SLOXsx5KO_th69PprMrA>,
       <https://w3id.org/np/RACJ58Gvyn91LqCKIO9zu1eijDQIeEff28iyDrJgjSJF8>, <https://w3id.org/np/RAKc76yHLDbloE6ObluzYQsfX37v6qrZXbYeIKpe8-YUo>,
