@@ -91,8 +91,9 @@ sub:assertion {
     rdfs:label "grounded quality term (PATO)";
     nt:possibleValuesFromApi "https://www.ebi.ac.uk/ols4/api/select?ontology=pato&fieldList=iri,label,description&q=" .
   
-  sub:relationPredicate a nt:ExternalUriPlaceholder;
-    rdfs:label "grounded causal relation predicate (RO term)" .
+  sub:relationPredicate a nt:ExternalUriPlaceholder, nt:GuidedChoicePlaceholder;
+    rdfs:label "grounded causal relation predicate (RO term)";
+    nt:possibleValuesFromApi "https://www.ebi.ac.uk/ols4/api/select?ontology=ro&fieldList=iri,label,description&q=" .
   
   sub:relationTarget a nt:ExternalUriPlaceholder, nt:GuidedChoicePlaceholder;
     rdfs:label "the resolvable KG resource this causal relation points to (e.g. an existing sequence variant)";
@@ -220,14 +221,14 @@ sub:provenance {
 }
 
 sub:pubinfo {
-  this: dct:created "2026-12-24T16:33:03.377+05:30"^^xsd:dateTime;
+  this: dct:created "2026-12-24T22:59:03.642+05:30"^^xsd:dateTime;
     dct:creator orcid:0009-0005-5515-1230;
     dct:license <https://creativecommons.org/licenses/by/4.0/>;
     npx:embeds sub:templateVersion;
     npx:introduces <https://w3id.org/np/RAR0BDV3XFKzSqviAGWtP_qnWTlYxMbCDQ0YYGbsbfdt4/template>;
-    npx:supersedes <https://w3id.org/np/RA7qCFny7kZqGeSE_cXRU8v7SGf7zsTapcwyhySKmULrw>;
+    npx:supersedes <https://w3id.org/np/RAcc65i-kNkZotjQDXJI5l-fiQ5gQ4n-zZQk-u0juc0aM>;
     rdfs:label "Declaring an MVIKG phenotype observation";
-    skos:changeNote "biolink:has_unit's declared range is the Unit Ontology (UO), instead of QUDT.";
+    skos:changeNote "Restricted the causal relation predicate field to a guided choice over RO terms (OLS lookup)";
     nt:wasCreatedFromProvenanceTemplate <https://w3id.org/np/RA7lSq6MuK_TIC6JMSHvLtee3lpLoZDOqLJCLXevnrPoU>;
     nt:wasCreatedFromPubinfoTemplate <https://w3id.org/np/RA-N4_kFxcruvBTlo1yJv29E4SLOXsx5KO_th69PprMrA>,
       <https://w3id.org/np/RACJ58Gvyn91LqCKIO9zu1eijDQIeEff28iyDrJgjSJF8>, <https://w3id.org/np/RAKc76yHLDbloE6ObluzYQsfX37v6qrZXbYeIKpe8-YUo>,
