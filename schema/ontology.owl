@@ -800,6 +800,28 @@ Rather than modeling this domain from scratch, MVIKG reuses established ontologi
 
 
 
+    <!-- https://w3id.org/biolink/vocab/has_unit -->
+
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/biolink/vocab/has_unit">
+        <rdfs:domain rdf:resource="https://w3id.org/biolink/vocab/QuantityValue"/>
+        <rdfs:range rdf:resource="http://purl.obolibrary.org/obo/UO_0000000"/>
+        <rdfs:label>has unit</rdfs:label>
+        <skos:closeMatch rdf:resource="http://purl.obolibrary.org/obo/uo#is_unit_of"/>
+        <skos:closeMatch rdf:resource="http://www.ebi.ac.uk/efo/EFO_0001697"/>
+        <skos:definition>connects a quantity value to a unit</skos:definition>
+        <skos:exactMatch rdf:resource="http://purl.obolibrary.org/obo/IAO_0000039"/>
+        <skos:exactMatch rdf:resource="http://qudt.org/1.1/schema/qudt#unit"/>
+        <skos:inScheme rdf:resource="https://w3id.org/biolink/biolink-model"/>
+        <skos:narrowMatch rdf:resource="http://purl.obolibrary.org/obo/SNOMED_has_concentration_strength_denominator_unit"/>
+        <skos:narrowMatch rdf:resource="http://purl.obolibrary.org/obo/SNOMED_has_concentration_strength_numerator_unit"/>
+        <skos:narrowMatch rdf:resource="http://purl.obolibrary.org/obo/SNOMED_has_presentation_strength_denominator_unit"/>
+        <skos:narrowMatch rdf:resource="http://purl.obolibrary.org/obo/SNOMED_has_presentation_strength_numerator_unit"/>
+        <skos:narrowMatch rdf:resource="http://purl.obolibrary.org/obo/SNOMED_has_unit_of_presentation"/>
+    </owl:ObjectProperty>
+
+
+
     <!-- https://w3id.org/biolink/vocab/in_taxon -->
 
 
@@ -1197,16 +1219,6 @@ Rather than modeling this domain from scratch, MVIKG reuses established ontologi
         <skos:definition>connects a quantity value to a number</skos:definition>
         <skos:exactMatch rdf:resource="http://qudt.org/1.1/schema/qudt#quantityValue"/>
         <skos:inScheme rdf:resource="https://w3id.org/biolink/biolink-model"/>
-    </owl:DatatypeProperty>
-
-
-
-    <!-- https://w3id.org/biolink/vocab/has_unit -->
-
-
-    <owl:DatatypeProperty rdf:about="https://w3id.org/biolink/vocab/has_unit">
-        <rdfs:domain rdf:resource="https://w3id.org/biolink/vocab/QuantityValue"/>
-        <rdfs:range rdf:resource="http://purl.obolibrary.org/obo/UO_0000000"/>
     </owl:DatatypeProperty>
 
 
@@ -3635,6 +3647,12 @@ A Sample is intended to sample some FatureOfInterest, so there is an expectation
         </rdfs:subClassOf>
         <rdfs:subClassOf>
             <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/biolink/vocab/has_unit"/>
+                <owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:maxCardinality>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
                 <owl:onProperty rdf:resource="https://w3id.org/biolink/vocab/has_numeric_value"/>
                 <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#double"/>
             </owl:Restriction>
@@ -3642,12 +3660,6 @@ A Sample is intended to sample some FatureOfInterest, so there is an expectation
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="https://w3id.org/biolink/vocab/has_numeric_value"/>
-                <owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:maxCardinality>
-            </owl:Restriction>
-        </rdfs:subClassOf>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="https://w3id.org/biolink/vocab/has_unit"/>
                 <owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:maxCardinality>
             </owl:Restriction>
         </rdfs:subClassOf>
@@ -3938,20 +3950,6 @@ A Sample is intended to sample some FatureOfInterest, so there is an expectation
         <rdfs:comment>The subject is a subclass of a class.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="http://www.w3.org/2000/01/rdf-schema#"/>
         <rdfs:label>subClassOf</rdfs:label>
-    </rdf:Description>
-    <rdf:Description rdf:about="https://w3id.org/biolink/vocab/has_unit">
-        <rdfs:label>has unit</rdfs:label>
-        <skos:closeMatch rdf:resource="http://purl.obolibrary.org/obo/uo#is_unit_of"/>
-        <skos:closeMatch rdf:resource="http://www.ebi.ac.uk/efo/EFO_0001697"/>
-        <skos:definition>connects a quantity value to a unit</skos:definition>
-        <skos:exactMatch rdf:resource="http://purl.obolibrary.org/obo/IAO_0000039"/>
-        <skos:exactMatch rdf:resource="http://qudt.org/1.1/schema/qudt#unit"/>
-        <skos:inScheme rdf:resource="https://w3id.org/biolink/biolink-model"/>
-        <skos:narrowMatch rdf:resource="http://purl.obolibrary.org/obo/SNOMED_has_concentration_strength_denominator_unit"/>
-        <skos:narrowMatch rdf:resource="http://purl.obolibrary.org/obo/SNOMED_has_concentration_strength_numerator_unit"/>
-        <skos:narrowMatch rdf:resource="http://purl.obolibrary.org/obo/SNOMED_has_presentation_strength_denominator_unit"/>
-        <skos:narrowMatch rdf:resource="http://purl.obolibrary.org/obo/SNOMED_has_presentation_strength_numerator_unit"/>
-        <skos:narrowMatch rdf:resource="http://purl.obolibrary.org/obo/SNOMED_has_unit_of_presentation"/>
     </rdf:Description>
     <rdf:Description rdf:about="https://w3id.org/biolink/vocab/published_in">
         <rdfs:label>published in</rdfs:label>
